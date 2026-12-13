@@ -1,14 +1,13 @@
 
 from fastapi import Depends, HTTPException
-from fastapi.security import OAuth2PasswordBearer
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
 
 from app.database import SessionLocal
 from app.security import verify_access_token
 from app.models import User
 
-
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
+oauth2_scheme = HTTPBearer(auto_error=False)
 
 
 # Database connection
@@ -22,9 +21,18 @@ def get_db():
 
 # Identify the currently logged-in user
 def get_current_user(
-    token: str = Depends(oauth2_scheme),
+    credentials: HTTPAuthorizationCredentials = Depends(oauth2_scheme),
     db: Session = Depends(get_db)
 ):
+    if credentials is None:
+        raise HTTPException(
+            status_code=401,
+            detail="Not authenticated",
+            headers={"WWW-Authenticate": "Bearer"}
+        )
+
+    token = credentials.credentials
+
     user_id = verify_access_token(token)
 
     if user_id is None:
@@ -46,3 +54,4 @@ def get_current_user(
         )
 
     return current_user
+   

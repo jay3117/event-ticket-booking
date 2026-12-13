@@ -136,7 +136,7 @@ def forgot_password(
     db.commit()
 
     # Create temporary reset link
-    reset_link = f"http://localhost:3000/reset-password?token={token}"
+    reset_link = f"http://localhost:5173/reset-password?token={token}"
 
     # Send reset email
     try:

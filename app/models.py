@@ -46,3 +46,40 @@ class PasswordResetToken(Base):
     token_hash = Column(String(255), unique=True, nullable=False)
     expires_at = Column(DateTime, nullable=False)
     used = Column(Boolean, default=False)
+
+class Booking(Base):
+    __tablename__ = "bookings"
+
+    booking_id = Column(
+        Integer, primary_key=True, index=True, autoincrement=True
+    )
+    user_id = Column(Integer, ForeignKey("users.user_id"), nullable=False)
+    event_id = Column(Integer, ForeignKey("events.event_id"), nullable=False)
+    quantity = Column(Integer, nullable=False)
+    total_amount = Column(DECIMAL(10, 2), nullable=False)
+    booking_status = Column(
+        Enum("pending", "confirmed", "cancelled"),
+        default="pending"
+    )
+    created_at = Column(
+        TIMESTAMP, server_default=func.current_timestamp()
+    )
+class Payment(Base):
+    __tablename__ = "payments"
+
+    payment_id = Column(
+        Integer, primary_key=True, index=True, autoincrement=True
+    )
+    booking_id = Column(
+        Integer, ForeignKey("bookings.booking_id"), nullable=False
+    )
+    amount = Column(DECIMAL(10, 2), nullable=False)
+    payment_method = Column(String(50), nullable=True)
+    transaction_id = Column(String(255), unique=True, nullable=True)
+    payment_status = Column(
+        Enum("pending", "successful", "failed"),
+        default="pending"
+    )
+    created_at = Column(
+        TIMESTAMP, server_default=func.current_timestamp()
+    )    
