@@ -147,7 +147,7 @@ npm install
 npm run dev
 ```
 
-Frontend URL: `http://localhost:
+Frontend URL: http://localhost:5173/
 
 ## Payment Information
 
