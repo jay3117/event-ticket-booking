@@ -161,3 +161,18 @@ GitHub: [@jay3117](https://github.com/jay3117)
 
 **Project:** Event Ticket Booking System  
 **Status:** Core application features implemented.
+
+## My AI Usage
+
+### AI Tools Used
+- ChatGPT
+
+### How AI Was Used
+- Used ChatGPT to understand project requirements and plan development.
+- Took help with backend API development using FastAPI.
+- Took help with frontend development using React and CSS.
+- Used AI assistance to understand errors, debug code, and improve functionality.
+- Used AI to understand database operations and API integration.
+
+### Reflection on AI Usage
+AI assistance helped me understand unfamiliar concepts, solve development issues, and complete tasks more efficiently. I reviewed and tested the suggested changes while developing the project. AI was used as a supporting tool, and I learned about the implementation throughout the process.

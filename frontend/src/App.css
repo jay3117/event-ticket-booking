@@ -395,3 +395,66 @@ footer p {
 .auth-form button:hover {
   opacity: 0.9;
 }
+
+/* Auth Forms Layout Fix */
+
+.auth-container {
+  width: 100%;
+  min-height: 100vh;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+.auth-form {
+  width: 100%;
+  max-width: 430px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  padding: 35px;
+  position: relative;
+}
+
+.auth-form > * {
+  width: 100%;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.auth-form h2 {
+  line-height: 1.3;
+}
+
+.auth-form p {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.auth-form input {
+  height: 50px;
+  line-height: 1.4;
+}
+
+.auth-form button {
+  min-height: 48px;
+  height: auto;
+  line-height: 1.4;
+  white-space: normal;
+  margin: 0;
+  position: relative;
+}
+
+@media (max-width: 480px) {
+  .auth-container {
+    padding: 20px 15px;
+  }
+
+  .auth-form {
+    padding: 25px 20px;
+  }
+}

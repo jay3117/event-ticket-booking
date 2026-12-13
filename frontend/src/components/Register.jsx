@@ -1,6 +1,7 @@
+
 import { useState } from 'react';
 
-function Register() {
+function Register({ onLoginClick }) {
   const [formData, setFormData] = useState({
     full_name: '',
     email: '',
@@ -8,6 +9,7 @@ function Register() {
   });
 
   const [message, setMessage] = useState('');
+  const [registrationSuccess, setRegistrationSuccess] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -19,6 +21,7 @@ function Register() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setMessage('Creating account...');
+    setRegistrationSuccess(false);
 
     try {
       const response = await fetch('http://127.0.0.1:8000/auth/register', {
@@ -36,6 +39,7 @@ function Register() {
       }
 
       setMessage('Account created successfully! You can now login.');
+      setRegistrationSuccess(true);
 
       setFormData({
         full_name: '',
@@ -84,6 +88,12 @@ function Register() {
         <button type="submit">Create Account</button>
 
         {message && <p>{message}</p>}
+
+        {registrationSuccess && (
+          <button type="button" onClick={onLoginClick}>
+            Go to Login
+          </button>
+        )}
       </form>
     </div>
   );

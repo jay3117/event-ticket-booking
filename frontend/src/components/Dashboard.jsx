@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 
 const API = 'http://127.0.0.1:8000';
 
-function Dashboard({ onLogout }) {
+function Dashboard({ onLogout, onBackToEvents }) {
   const [user, setUser] = useState(null);
   const [bookings, setBookings] = useState([]);
   const [message, setMessage] = useState('Loading dashboard...');
@@ -149,6 +149,13 @@ function Dashboard({ onLogout }) {
         {!message && bookings.length === 0 && (
           <p>You haven't booked any events yet.</p>
         )}
+
+        <button
+          onClick={onBackToEvents}
+          style={{ marginRight: '10px' }}
+        >
+          Back to Events
+        </button>
 
         <button onClick={handleLogout}>Logout</button>
       </div>
