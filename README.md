@@ -1,21 +1,58 @@
 # Event Ticket Booking System
 
-A web-based Event Ticket Booking System built using **FastAPI** and **MySQL**. The project aims to provide a platform where users can explore events and book tickets online.
+A full-stack web-based Event Ticket Booking System built using **React, FastAPI, and MySQL**. The application allows customers to explore events, book tickets, and manage their bookings, while administrators can manage venues, events, bookings, and payments.
 
 ## Project Overview
 
-The Event Ticket Booking System is designed to simplify event discovery and ticket booking. It will provide separate functionality for customers and administrators.
+Eventify is designed to simplify event discovery and ticket booking through a user-friendly web interface and secure backend APIs.
 
 ## Technologies Used
 
-- **Backend:** Python, FastAPI
-- **Database:** MySQL
-- **ORM:** SQLAlchemy
-- **Data Validation:** Pydantic
-- **Authentication:** JWT
-- **Password Security:** Argon2
-- **Testing:** Pytest, HTTPX
-- **Version Control:** Git and GitHub
+### Frontend
+- React.js
+- Vite
+- HTML
+- CSS
+- JavaScript
+
+### Backend
+- Python
+- FastAPI
+- SQLAlchemy
+- Pydantic
+- JWT Authentication
+- Argon2 Password Hashing
+
+### Database
+- MySQL
+
+### Tools
+- Git and GitHub
+- Swagger UI
+- Pytest
+- HTTPX
+
+## Features
+
+### Customer
+- User Registration and Login
+- Secure Password Hashing
+- Forgot Password and Password Reset through Email
+- Browse Available Events
+- View Event Details
+- Book Event Tickets
+- View Booking History
+
+### Administrator
+- Admin Login
+- Admin Dashboard
+- Add and View Venues
+- Add and View Events
+- Edit Events
+- Delete Events (when no booking records exist)
+- Add Additional Event Seats
+- View All Bookings
+- View All Payments
 
 ## Project Structure
 
@@ -23,94 +60,98 @@ The Event Ticket Booking System is designed to simplify event discovery and tick
 event-ticket-booking/
 │
 ├── app/
-│   ├── __init__.py
-│   └── main.py
+│   ├── main.py
+│   ├── auth.py
+│   ├── events.py
+│   ├── venues.py
+│   ├── bookings.py
+│   ├── payments.py
+│   ├── models.py
+│   ├── schemas.py
+│   └── database.py
 │
 ├── tests/
-│   └── __init__.py
 │
-└── .gitignore
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── App.jsx
+│   │   └── ...
+│   └── package.json
+│
+├── .env.example
+├── .gitignore
+└── README.md
 ```
-
-## Planned Features
-
-- User registration and login
-- Customer and admin roles
-- Event management
-- Venue management
-- Event browsing
-- Online ticket booking
-- Booking management
-- Payment integration
-- Secure authentication
-
-## Current Development Status
-
-- [x] FastAPI project initialized
-- [x] Basic API endpoint created
-- [x] MySQL database created
-- [x] Users table created
-- [x] Venues table created
-- [x] Events table created
-- [x] GitHub repository initialized
-- [ ] Database connection with FastAPI
-- [ ] User registration and login
-- [ ] Event management APIs
-- [ ] Ticket booking system
-- [ ] Payment integration
-- [ ] Testing
-
-## Installation and Setup
-
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/jay3117/event-ticket-booking.git
-   ```
-
-2. Navigate to the project directory:
-
-   ```bash
-   cd event-ticket-booking
-   ```
-
-3. Create a virtual environment:
-
-   ```bash
-   python -m venv .venv
-   ```
-
-4. Activate the environment on Windows:
-
-   ```bash
-   .venv\Scripts\activate
-   ```
-
-5. Install dependencies:
-
-   ```bash
-   python -m pip install fastapi uvicorn sqlalchemy "pydantic[email]" PyJWT "pwdlib[argon2]" pytest httpx
-   ```
-
-6. Start the development server:
-
-   ```bash
-   python -m uvicorn app.main:app --reload
-   ```
-
-7. Open API documentation:
-
-   http://127.0.0.1:8000/docs
 
 ## Database
 
 Database Name: `event_ticket_booking`
 
-Current tables:
-
+Tables:
 - users
 - venues
 - events
+- password_reset_tokens
+- bookings
+- payments
+
+## Installation and Setup
+
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/jay3117/event-ticket-booking.git
+cd event-ticket-booking
+```
+
+### 2. Backend Setup
+
+Create a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+Install backend dependencies:
+
+```bash
+python -m pip install fastapi uvicorn sqlalchemy pymysql "pydantic[email]" PyJWT "pwdlib[argon2]" python-dotenv pytest httpx
+```
+
+Configure your database and email credentials in a local `.env` file using `.env.example` as a reference.
+
+Start the backend:
+
+```bash
+python -m uvicorn app.main:app --reload
+```
+
+Backend URL: `http://127.0.0.1:8000`
+
+Swagger API Documentation: `http://127.0.0.1:8000/docs`
+
+### 3. Frontend Setup
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend URL: `http://localhost:
+
+## Payment Information
+
+The current payment module manages payment records and payment statuses. It does not process real financial transactions. A payment gateway integration is required for actual online payments.
 
 ## Developer
 
@@ -118,4 +159,5 @@ GitHub: [@jay3117](https://github.com/jay3117)
 
 ---
 
-This project is currently under active development.
+**Project:** Event Ticket Booking System  
+**Status:** Core application features implemented.
