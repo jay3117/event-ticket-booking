@@ -1,9 +1,9 @@
 
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-
+from datetime import datetime
 from app.dependencies import get_db, get_current_user
-from app.models import Booking, Event, User
+from app.models import Booking, Event, User, Payment
 from app.schemas import BookingCreate
 
 router = APIRouter(prefix="/bookings", tags=["Bookings"])
@@ -50,13 +50,13 @@ def create_booking(
         db.add(new_booking)
         db.commit()
         db.refresh(new_booking)
+
     except Exception:
         db.rollback()
         raise HTTPException(
             status_code=500,
             detail="Booking could not be created"
         )
-
     return {
         "message": "Booking created successfully",
         "booking_id": new_booking.booking_id,
@@ -92,6 +92,78 @@ def get_my_bookings(
         for booking, event in bookings
     ]
 
+
+# Cancel a booking (Customer only)
+@router.delete("/{booking_id}")
+def cancel_booking(
+    booking_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    if current_user.role != "customer":
+        raise HTTPException(
+            status_code=403,
+            detail="Only customers can cancel bookings"
+        )
+
+    booking = db.query(Booking).filter(
+        Booking.booking_id == booking_id,
+        Booking.user_id == current_user.user_id
+    ).with_for_update().first()
+
+    if booking is None:
+        raise HTTPException(status_code=404, detail="Booking not found")
+
+    if booking.booking_status == "cancelled":
+        raise HTTPException(status_code=400, detail="Booking is already cancelled")
+
+    event = db.query(Event).filter(
+        Event.event_id == booking.event_id
+    ).with_for_update().first()
+
+    if event is None:
+        raise HTTPException(status_code=404, detail="Event not found")
+
+    event_start = datetime.combine(event.event_date, event.event_time)
+
+    if datetime.now() >= event_start:
+        raise HTTPException(
+            status_code=400,
+            detail="Booking cannot be cancelled after the event starts"
+        )
+
+    try:
+        booking.booking_status = "cancelled"
+        event.available_tickets += booking.quantity
+
+        payment = db.query(Payment).filter(
+            Payment.booking_id == booking.booking_id,
+            Payment.payment_status == "pending"
+        ).first()
+
+        if payment:
+            payment.payment_status = "cancelled"
+
+        db.commit()
+        db.refresh(booking)
+
+        return {
+            "message": "Booking cancelled successfully",
+            "booking_id": booking.booking_id,
+            "booking_status": booking.booking_status,
+            "payment_status": payment.payment_status if payment else "no payment found",
+            "available_tickets": event.available_tickets
+        }
+
+    except Exception as e:
+        import traceback
+        db.rollback()
+        print("CANCELLATION ERROR:", repr(e), flush=True)
+        traceback.print_exc()
+        raise HTTPException(
+            status_code=500,
+            detail="Booking cancellation failed"
+        )
 
 # Get all bookings (Admin only)
 @router.get("/all")

@@ -77,9 +77,9 @@ class Payment(Base):
     payment_method = Column(String(50), nullable=True)
     transaction_id = Column(String(255), unique=True, nullable=True)
     payment_status = Column(
-        Enum("pending", "successful", "failed"),
-        default="pending"
-    )
+    Enum("pending", "successful", "failed", "cancelled"),
+    default="pending"
+)
     created_at = Column(
         TIMESTAMP, server_default=func.current_timestamp()
     )    
